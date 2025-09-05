@@ -20,4 +20,4 @@ This repo is meant for revision, quick reference, and sharing with others who ar
 ## 🚀 How to Use
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/javascript-notes.git
+   git clone https://github.com/Fariha2024/JavaScript-Notes.git
