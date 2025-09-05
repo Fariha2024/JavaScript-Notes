@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Document</title>
+    <styl>
+        .bg-black{
+            background-color: #212121;
+            color: #fff;
+        }
+    </style>
+</head>
+<!---<body class="bg-black">--->
+    <body style="background-color:#212121;color:#fff;">
+        
+   
+    <div>
+        <h1 id="title" class="heading">DOM learinig with fariha baloch <span style="display: none;">document.getElementById("para") </span></h1>
+        <p id="para">Lorem ipsum dolor sit amet consectetur</p>
+        <p>document.getElementByClassName("heading"), put class name in the parentheses. </p>
+        <h1>document.querySelector('h1'), it will bring the first heading of the page. </h1>
+        <h2>document.querySelector('h2'), it will bring the h2 of the page. </h2>
+        <h3>document.querySelector('#title'), you will get id of the element by using querySelector. but it will provide one element at a time.</h3>
+        <h4>document.querySelector('.heading'), will bring the class of the element by giving dot to the class.</h4>
+        <h5>in all above cases by using the querySelector you will get the element selected on the page also.</h5>
+        <h6>document.querySelector('input'), will bring input element.</h6>
+        <input type="password">document.querySelector('input[type="password"]'), in this we can select the input type supposed to be a password is selected. all css selectors support here for example image, image, paragraph with first child also can be selected. depending on your css selectors skills you may manipulate all css selectors here. </input>
+
+        <ul>
+            <li>we have ul and i want to access the first list item first them will change the color of the first item.</li>
+            <li>i want to select ul. to select it i will use querySelector. document.querySelector('ul'), it will bring the ul with its list items.</li>
+            <li>to change the color of the ul list item, with the help of querySelector, which must select the first list item of the ul. for this i have to first store the ul in a variable. const myul = document.querySelector('ul'), then I may use this variable to access the list item, like this... myul.querySelector('li'), it will always access the first list item of ul. </li>
+            <li>to change the color of the list item, i will use querySelector, i need to store the list item in the variable first like this... const changeColorOfListItem = myul.querySelector('li'), then i will use this variable to change the color of my choice. changeColorOfListItem.style.backgroungColor =  "green", you may scroll down in the page to see the color has been change to green.</li>
+        </ul>
+        <li>now i can perform all the css properties to the list item using its variable. like padding, fontSize,color of the font, width,  and other options.</li>
+        <li>accentColor = checkbox <li> <li>additive-symbols: 1 "★", 5 "✦", 10 "✪";</li>
+        <li>  myul.style.alignContent = "center" // centers wrapped flex items vertically; </li>
+        <li>myul.style.alignItems = "center";   // vertically centers all li items inside ul</li>
+        <li>changeColorOfListItem.style.alignmentBaseline // t’s actually an SVG attribute, used for aligning text or graphics vertically relative to a baseline inside an svg tag element.  </li>
+        <li>there are many more you may explore as you need.</li>
+        <p>all above manipulation is to manipulate individual element by uding querySelector</p>
+        <p>Now we are going to use querySelectorAll to access multiple elements at a time. like this... document.querySelectorAll('li'), its output is in node list.</p>
+        <p> <h1> node list </h1> is like an array, NodeList(12) [li, li, li, li, li, li, li, li, li, li, li, li], but actually it is diffrent from an array, node list does not have all the methods like an array has for example forEach or push etc. it works only with querySelectorAll . the most important is you can convert a node list to an array to use it but after conversion try to use forEach instead of map. </p>
+        <h1>HTMLCollection</h1> <p>is different from array and like node list we can convert it to array . HTMLCollection is always used at class like this... document.getElementsByClassName('heading'), then store it in a variable. now this variable will give output as HTMLCollection , this will now be changed to an array like this... Array.from(tempClassList)  and the variable is now changed to an array by using capital A for Array and the method from to change a HTMLCollection to an Array. now store this array in a variable like this... const myConvertedArray = Array.from(tempClassList), and this variable  myConvertedArray  you can see in output and may observe it. this way now you use different methods on this array like forEach like this... myConvertedArray.forEach(function(li){
+    li.style.color = "green"}), output is undefined. but you can see color is changed on page. </p>
+    <h1>querySelector</h1><p>also help us to the purticular part of the document as now i access the h2 like this... document.querySelectorAll('h2'), then store it in a variable  const allH2 = document.querySelectorAll('h2'), and time to access the h2 inner text like this...allH2.innerText  but unfortunately this won't work. to access the inner text we need to provide the index of the element like this... allH2[1].innerText // you will get the output successfully. you may try more index one at a time. </p> <p> <h1>access by class</h1>this way you can access the elements by giving class with a dot notation like this... const myH3 = document.querySelectorAll(".mw-heading"), then same way by using index number access the elements. also using a forEach loop will give style to all the elements like this...  myH3.forEach(function(h){
+    h.style.color = "pink";
+    h.style.backgroundColor = "blue";
+    h.style.fontSize = "20px";
+    h.style.padding = "50px";}), // you may see output on the page. </p>
+    </div>
+<!---video 33 chai aue js-->
+
+<!---DOM Navigation--->
+
+<!-- ===============================
+ 📌 Working with Parent, Child, and Sibling Elements
+ - "parent" div is the container
+ - "day" divs are the children
+ - Used for practicing DOM navigation (children, parent, siblings, nodes)
+================================ -->
+
+<div class="parent">
+    <!-- Child 1 (firstElementChild) -->
+    <div class="day">monday</div>
+
+    <!-- Child 2 (nextElementSibling of monday) -->
+    <div class="day">tuesday</div>
+
+    <!-- Child 3 -->
+    <div class="day">wednesday</div>
+
+    <!-- Child 4 (lastElementChild) -->
+    <div class="day">thursday</div>
+</div>
+
+
+<script>
+     //====  DOM Traversal and Dynamic Content in JavaScript ===
+    // ==== Working with Parent, Child, and Sibling Elements ====
+
+    const parent = document.querySelector('.parent')
+    console.log(parent)  // Logs the parent element itself
+
+    console.log(parent.children) // All child elements
+    console.log(parent.children[0]) // First child
+    console.log(parent.children[3].innerHTML) // 4th child content
+
+    for (let index = 0; index < parent.children.length; index++) {
+        console.log(parent.children[index].innerHTML) 
+    }
+
+    parent.children[3].style.color = "orange"
+    console.log(parent.firstElementChild) // First child element
+    console.log(parent.lastElementChild)  // Last child element
+
+    const dayOne = document.querySelector('.day')
+    console.log(dayOne) 
+    console.log(dayOne.parentElement) // Parent element
+    console.log(dayOne.nextElementSibling) // Next sibling element
+    console.log("NODES: ", parent.childNodes) // Includes text + elements
+
+
+    // ==== Creating and Styling Elements ====
+
+    const div = document.createElement('div')
+    console.log(div)
+
+    const H1 = document.createElement('h1')
+    console.log(H1)
+
+    div.className = "main"
+    div.id = Math.round(Math.random() * 10 + 1)
+    div.setAttribute("title", "generated title")
+
+    div.style.backgroundColor = 'green'
+    div.style.padding = "12px"
+
+
+    // ==== innerText vs appendChild ====
+    div.innerText = "fariha"
+    const addText = document.createTextNode('fariha')
+    div.appendChild(addText)
+
+
+    // ==== Add to Document ====
+    document.body.appendChild(div)
+</script>
+
+
+<!---So the flow is like this:
+
+You create an empty box <div>.
+
+You give it class, id, title, styles.
+
+You put text "fariha" inside it (using innerText).
+
+You add another "fariha" (using appendChild).
+
+Finally, you attach this whole box to <body> → now it appears in the document.-->
+
+
+
+
+<!---🔑 Review Notes (in plain words):
+
+.children → gives only element nodes (ignores text, comments).
+
+.childNodes → gives everything (elements, text, comments).
+
+.firstElementChild & .lastElementChild → grab first & last child elements.
+
+.parentElement & .nextElementSibling → move up and sideways in DOM tree.
+
+innerText replaces content, while appendChild(textNode) adds more content.
+
+Creating elements (createElement) + styling + appendChild lets you dynamically add content to the page.
+
+👉 This way, your code is both DOM navigation practice + element creation practice.-->
+
+
+
+<!----Tree Diagram (DOM Structure)
+
+parent (div.parent)
+│
+├── child[0] → <div class="day">Monday</div>   ← firstElementChild
+│       │
+│       └── parentElement = div.parent
+│       └── nextElementSibling = <div class="day">Tuesday</div>
+│
+├── child[1] → <div class="day">Tuesday</div>
+│
+├── child[2] → <div class="day">Wednesday</div>
+│
+└── child[3] → <div class="day">Thursday</div> ← lastElementChild
+-->
+
+
+<!-----ASCII Tree (DOM Structure
+
+<body>
+│
+├── div.parent
+│   │
+│   ├── child[0] → <div class="day">Monday</div>
+│   ├── child[1] → <div class="day">Tuesday</div>
+│   ├── child[2] → <div class="day">Wednesday</div>
+│   └── child[3] → <div class="day">Thursday</div>
+│
+└── div.main (created by JS)
+    │   class = "main"
+    │   id = random number (1–11)
+    │   title = "generated title"
+    │   style = background green + padding 12px
+    │
+    ├── Text Node → "fariha"   (from innerText)
+    └── Text Node → "fariha"   (from appendChild)
+)-->
+
+<!--🔑 Important point you’ll notice:
+Because you used both
+
+div.innerText = "fariha"
+div.appendChild(document.createTextNode("fariha"))
+👉 the final div has "fariha fariha" inside it (two text nodes).
+
+
+🔎 What you’ll see in the browser:
+
+A green rectangle box appears below the .parent div.
+
+Inside the box, it shows:
+
+fariha fariha
+
+(because of innerText + appendChild)
+Text is white, slightly bigger, and padded inside the box.// bcz of div style .color and .padding
+.
+ -->
+
+
+ <ul class="language">
+    <li>JavaScript</li>
+    <li>nextjs</li>
+    <li>css</li>
+    
+</ul>
+
+<script>
+    // ==== Basic Approach ====
+    function addLanguage(langName){
+        // Create a new <li> element
+        const li = document.createElement('li')
+        // Insert text inside using innerHTML
+        li.innerHTML = `${langName}`
+        // Append to the <ul> by traversing DOM every time
+        document.querySelector('.language').appendChild(li)
+    }
+    // Add new languages
+    addLanguage('python')
+    addLanguage('typescript')
+
+
+    // ==== Optimized Approach ====
+    function addOptiLanguage(langName){
+        // Create a new <li> element
+        const li = document.createElement('li')
+        // Use createTextNode (safer + avoids parsing HTML)
+        li.appendChild(document.createTextNode(langName))
+        // Append to the parent <ul>
+        document.querySelector('.language').appendChild(li)
+    }
+    addOptiLanguage('python')
+    addOptiLanguage('ruby')
+    addOptiLanguage('golang')
+</script>
+<!----🔑 Key Differences
+
+Text Insertion
+
+innerHTML → parses HTML, less safe, slightly slower.
+
+createTextNode → only adds plain text, safer and faster.
+
+Traversal
+
+In both versions, document.querySelector('.language') is called each time → repeated traversal.
+
+Traversal = browser walks through the DOM to find the element.
+
+Optimization
+
+Better practice: cache the parent <ul> in a variable once, reuse it for all appends.
+
+This avoids searching the DOM repeatedly, improves speed.
+
+Good Practice
+
+Use createTextNode when adding plain text.
+
+Cache frequently accessed elements.
+
+Only use innerHTML when you need to inject structured HTML (tags inside).
+
+👉 Summary in one line: Avoid repeated DOM traversal + prefer createTextNode for plain text → cleaner, faster, safer code.-->
+
+
+
+<!----"Different Ways to Modify and Remove DOM Elements in JavaScript"-->
+
+
+<ul class="language">
+    <li>JavaScript</li>
+    <li>Next.js</li>
+    <li>CSS</li>
+</ul>
+
+<script>
+    // ==============================
+    // 1️⃣ Replace using replaceWith()
+    // ==============================
+    // - Here we first SELECT the 1st <li>.
+    // - Then we CREATE a new <li> element using createElement().
+    // - Finally, we use replaceWith() to swap old <li> with new one.
+    // - Safer: avoids raw HTML, works directly with DOM nodes.
+    const secondLang = document.querySelector(".language li:nth-child(1)")
+    const newli = document.createElement('li')
+    newli.textContent = "Mojo"
+    secondLang.replaceWith(newli)
+
+
+    // ==========================
+    // 2️⃣ Replace using outerHTML
+    // ==========================
+    // - Here we select the FIRST <li>.
+    // - Instead of creating a new element, we directly assign a string.
+    // - outerHTML replaces the entire element (tags + content) with given HTML.
+    // - Faster but less safe: parses a string into HTML.
+    const firstLang = document.querySelector('.language li:first-child')
+    firstLang.outerHTML = `<li>C++</li>`
+
+
+    // ===================
+    // 3️⃣ Remove Last Item
+    // ===================
+    // - Here we select the LAST <li>.
+    // - Simply call remove() to delete it from the DOM.
+    const lastLang = document.querySelector('.language li:last-child')
+    lastLang.remove()
+</script>
+
+<!---🔑 replaceWith(newNode)
+
+You create a real element first, then swap it in place of the old one.
+
+Safe: Because you’re not writing raw HTML, you avoid the risk of injecting harmful or broken code.
+
+Structured: Works with actual DOM nodes (real elements in memory), not just text strings.
+
+Think of it like removing an old brick and putting in a new brick — both are solid pieces.
+
+🔑 replaceWith(newNode) → Safe Swap (real object)
+
+Imagine you have an old toy car and you replace it with a new toy car.
+
+Both are solid toys, real objects you can touch.
+
+Safe and reliable, no surprises.
+
+🔑 outerHTML = "string"
+
+You replace the old element with a text string that the browser converts into HTML.
+
+Faster/shorter way, since you don’t have to build elements step by step.
+
+Risky: If the string has mistakes or unsafe code, the browser might misinterpret it or even cause security issues.
+
+Think of it like tearing out a brick and painting a new one on cardboard — it looks the same, but it’s just drawn, not solid.
+
+🔑 outerHTML = "string" → Quick Swap (drawing instead of real object)
+
+Imagine instead of a toy car, you draw a picture of a car on paper and put it there.
+
+It looks like a car, but it’s not a real toy — just an interpretation.
+
+Faster, but risky: if your drawing is bad, it won’t look right.
+
+
+🔑 remove()
+
+Simply deletes the element completely.
+
+No replacement happens — the element just vanishes.
+
+Use this when the element is no longer needed at all.
+
+Think of it like throwing the brick away and leaving an empty gap.
+
+
+🔑 remove() → Throw Away (no replacement)
+
+Imagine you just throw away the toy car and leave the space empty.
+
+Nothing is there anymore, just a gap.
+
+Useful if you don’t need anything in that spot.
+
+👉 In short:
+
+replaceWith() = Safe swap with a real element.
+
+outerHTML = Quick swap, but riskier since it’s just HTML text.
+
+remove() = Delete completely, nothing replaces it.
+
+
+👉 So in memory terms:
+
+replaceWith() = swap real with real.
+
+outerHTML = swap real with drawn copy.
+
+remove() = throw away, nothing left.
+
+
+👉 Summary:
+
+replaceWith() = Professional choice for swapping safely.
+
+outerHTML = Quick shortcut, but risky.
+
+remove() = Best for deleting only.----->
+
+</body>
+</html>
